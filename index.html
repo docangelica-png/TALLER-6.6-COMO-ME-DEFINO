@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taller 6.6 · ¿Cómo me defino?</title>
+  <style>
+    :root {
+      --crema-base: #FBF8F3;
+      --vino-titulo: #4D1924;
+      --texto-oscuro: #3D2824;
+      --texto-suave: #6E524B;
+      --terracota: #C96A53;
+      --coral-calido: #D97A64;
+      --ambar: #D8944A;
+      --durazno: #F2C9A5;
+      --dorado: #C89B54;
+      --dorado-claro: #E6CE9E;
+      --borde-suave: #E8D5BC;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      color: var(--texto-oscuro);
+      min-height: 100vh;
+      padding: 28px 16px 48px;
+      position: relative;
+      overflow-x: hidden;
+      background: linear-gradient(135deg, #F6DFC8 0%, #EAB69A 38%, #DF8D73 72%, #E5A972 100%);
+    }
+
+    .bg-waves {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .bg-waves svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .wave-flow-1 {
+      animation: floatWave1 14s ease-in-out infinite alternate;
+      transform-origin: center;
+    }
+
+    .wave-flow-2 {
+      animation: floatWave2 18s ease-in-out infinite alternate;
+      transform-origin: center;
+    }
+
+    @keyframes floatWave1 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-25px, 18px) scale(1.04); }
+    }
+
+    @keyframes floatWave2 {
+      0% { transform: translate(0, 0) scale(1.02); }
+      100% { transform: translate(25px, -15px) scale(0.98); }
+    }
+
+    .sparkles {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #FFF8E7 0%, #E5B567 70%, transparent 100%);
+      opacity: 0.7;
+      animation: twinkle 5s infinite ease-in-out;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { transform: translateY(0) scale(0.8); opacity: 0.35; }
+      50% { transform: translateY(-16px) scale(1.25); opacity: 0.95; }
+    }
+
+    .workshop-container {
+      position: relative;
+      z-index: 1;
+      max-width: 860px;
+      margin: 0 auto;
+      background-color: var(--crema-base);
+      border-radius: 26px;
+      border: 2px solid var(--dorado);
+      box-shadow:
+        0 20px 50px rgba(77, 25, 36, 0.16),
+        inset 0 0 0 5px var(--crema-base),
+        inset 0 0 0 6.5px var(--dorado-claro);
+      padding: 28px 34px 36px;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--borde-suave);
+    }
+
+    .badge-taller {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #F8EFE2 0%, #F2E2CC 100%);
+      border: 1px solid var(--dorado);
+      color: var(--vino-titulo);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 8px 16px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: none;
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn-voice {
+      background: linear-gradient(135deg, var(--vino-titulo), #6E2535);
+      color: #FFFDF9;
+      box-shadow: 0 4px 12px rgba(77, 25, 36, 0.2);
+    }
+
+    .btn-voice:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(77, 25, 36, 0.28);
+    }
+
+    .btn-voice.speaking {
+      background: linear-gradient(135deg, var(--terracota), var(--ambar));
+      animation: pulseBtn 1.5s infinite;
+    }
+
+    @keyframes pulseBtn {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(201, 106, 83, 0.45); }
+      50% { box-shadow: 0 0 0 8px rgba(201, 106, 83, 0); }
+    }
+
+    .btn-pdf {
+      background: linear-gradient(135deg, #D9A14A, #C48735);
+      color: #FFFDF9;
+      box-shadow: 0 4px 12px rgba(196, 135, 53, 0.22);
+    }
+
+    .btn-pdf:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.05);
+    }
+
+    .btn-reset {
+      background: #FFFDF9;
+      color: var(--texto-suave);
+      border: 1px solid var(--borde-suave);
+    }
+
+    .btn-reset:hover {
+      background: #F6EDE0;
+      color: var(--vino-titulo);
+    }
+
+    .header-content {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      padding: 26px 0 22px;
+    }
+
+    .emblem-wrapper {
+      flex-shrink: 0;
+      width: 118px;
+      height: 118px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #FFFDF9 40%, #F9EFE0 100%);
+      border: 2px solid var(--dorado);
+      box-shadow: 0 8px 24px rgba(201, 106, 83, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .emblem-svg {
+      width: 98px;
+      height: 98px;
+      overflow: visible;
+    }
+
+    .orbit-ring-1 {
+      transform-origin: 50px 50px;
+      animation: spinSlow 24s linear infinite;
+    }
+
+    .orbit-ring-2 {
+      transform-origin: 50px 50px;
+      animation: spinReverse 18s linear infinite;
+    }
+
+    .heart-beat {
+      transform-origin: 50px 52px;
+      animation: gentleBeat 2.8s ease-in-out infinite;
+    }
+
+    .rays-pulse {
+      transform-origin: 50px 50px;
+      animation: raysGlow 3s ease-in-out infinite;
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes spinReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    @keyframes gentleBeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+    }
+
+    @keyframes raysGlow {
+      0%, 100% { opacity: 0.45; transform: scale(0.96); }
+      50% { opacity: 1; transform: scale(1.05); }
+    }
+
+    .title-area {
+      flex: 1;
+    }
+
+    .main-title {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: clamp(2rem, 4.2vw, 2.7rem);
+      font-weight: 700;
+      color: var(--vino-titulo);
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-style: italic;
+      font-size: 1.12rem;
+      color: var(--texto-suave);
+      line-height: 1.45;
+    }
+
+    .progress-bar-box {
+      background: #F5ECE0;
+      border: 1px solid var(--borde-suave);
+      border-radius: 14px;
+      padding: 12px 18px;
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .progress-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--vino-titulo);
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      background: #E8D9C5;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--terracota), var(--ambar));
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .question-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--borde-suave);
+      border-radius: 18px;
+      padding: 20px 22px;
+      transition: all 0.35s ease;
+      position: relative;
+    }
+
+    .question-card.lit,
+    .question-card:focus-within {
+      background: linear-gradient(180deg, #FFFDF9 0%, #FFF6E8 100%);
+      border-color: var(--terracota);
+      box-shadow:
+        0 0 0 4px rgba(217, 122, 100, 0.2),
+        0 10px 28px rgba(201, 106, 83, 0.18);
+      transform: translateY(-2px);
+    }
+
+    .question-card.typing-glow {
+      border-color: var(--ambar);
+      box-shadow:
+        0 0 0 6px rgba(216, 148, 74, 0.32),
+        0 14px 34px rgba(201, 106, 83, 0.28);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .card-title-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .step-number {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--terracota), var(--ambar));
+      color: #FFFDF9;
+      font-weight: 700;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 8px rgba(201, 106, 83, 0.28);
+      margin-top: 2px;
+    }
+
+    .card-question {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--vino-titulo);
+      line-height: 1.3;
+    }
+
+    .card-hint {
+      font-size: 0.86rem;
+      font-style: italic;
+      color: var(--texto-suave);
+      margin-top: 2px;
+    }
+
+    .btn-card-audio {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--borde-suave);
+      background: #FBF8F3;
+      color: var(--vino-titulo);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-card-audio:hover {
+      background: #F3E5D3;
+      border-color: var(--dorado);
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 92px;
+      border: 1.5px solid #EADBC8;
+      border-radius: 12px;
+      padding: 13px 15px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      line-height: 1.55;
+      color: var(--texto-oscuro);
+      background: #FDFBF7;
+      resize: vertical;
+      transition: all 0.3s ease;
+    }
+
+    textarea::placeholder {
+      color: #A68E84;
+    }
+
+    textarea:focus {
+      outline: none;
+      background: #FFFFFF;
+      border-color: var(--ambar);
+      box-shadow: 0 0 14px rgba(216, 148, 74, 0.22);
+    }
+
+    .workshop-footer {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--borde-suave);
+      text-align: center;
+    }
+
+    .closing-quote {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-style: italic;
+      font-weight: 600;
+      font-size: 1.18rem;
+      color: var(--vino-titulo);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+
+    .closing-quote::before,
+    .closing-quote::after {
+      content: "";
+      height: 1.5px;
+      width: 36px;
+      background: linear-gradient(90deg, transparent, var(--dorado), transparent);
+    }
+
+    .autosave-note {
+      font-size: 0.78rem;
+      color: var(--texto-suave);
+    }
+
+    @media (max-width: 640px) {
+      .workshop-container {
+        padding: 20px 18px 28px;
+      }
+      .header-content {
+        flex-direction: column;
+        text-align: center;
+      }
+      .top-bar {
+        justify-content: center;
+      }
+    }
+
+    @media print {
+      body {
+        background: #FBF8F3 !important;
+        padding: 0;
+      }
+      .bg-waves, .sparkles, .actions, .btn-card-audio {
+        display: none !important;
+      }
+      .workshop-container {
+        box-shadow: none;
+        border: 1.5px solid var(--dorado);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-waves" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="ondaTerracota" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#D97A64" stop-opacity="0.45"/>
+          <stop offset="50%" stop-color="#E5A972" stop-opacity="0.35"/>
+          <stop offset="100%" stop-color="#F6DFC8" stop-opacity="0.1"/>
+        </linearGradient>
+        <linearGradient id="ondaAmbar" x1="100%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#C89B54" stop-opacity="0.4"/>
+          <stop offset="50%" stop-color="#DF8D73" stop-opacity="0.32"/>
+          <stop offset="100%" stop-color="#FBF8F3" stop-opacity="0.15"/>
+        </linearGradient>
+      </defs>
+      <path class="wave-flow-1" fill="url(#ondaTerracota)" d="M-100,180 C280,320 520,20 920,160 C1220,265 1380,110 1560,190 L1560,-50 L-100,-50 Z"/>
+      <path class="wave-flow-2" fill="url(#ondaAmbar)" d="M-100,720 C320,560 660,860 1080,690 C1300,600 1440,680 1560,630 L1560,960 L-100,960 Z"/>
+    </svg>
+  </div>
+
+  <div class="sparkles" aria-hidden="true">
+    <span class="sparkle" style="top: 12%; left: 10%; animation-delay: 0s;"></span>
+    <span class="sparkle" style="top: 24%; right: 12%; animation-delay: 1.4s;"></span>
+    <span class="sparkle" style="top: 68%; left: 8%; animation-delay: 2.3s;"></span>
+    <span class="sparkle" style="top: 82%; right: 14%; animation-delay: 0.8s;"></span>
+    <span class="sparkle" style="top: 45%; left: 4%; animation-delay: 3.1s;"></span>
+  </div>
+
+  <main class="workshop-container">
+    <div class="top-bar">
+      <div class="badge-taller">✦ Taller 6.6 · ¿Cómo me defino?</div>
+      <div class="actions">
+        <button type="button" class="btn btn-voice" id="btnGuideVoice" onclick="toggleFullGuide()">
+          🔊 Escuchar guía
+        </button>
+        <button type="button" class="btn btn-pdf" onclick="window.print()">
+          📄 Guardar PDF
+        </button>
+        <button type="button" class="btn btn-reset" onclick="resetWorkshop()">
+          ↺ Reiniciar
+        </button>
+      </div>
+    </div>
+
+    <header class="header-content">
+      <div class="emblem-wrapper" title="Esencia, mirada e identidad">
+        <svg class="emblem-svg" viewBox="0 0 100 100">
+          <defs>
+            <linearGradient id="heartTerracota" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#E2846B"/>
+              <stop offset="55%" stop-color="#C96A53"/>
+              <stop offset="100%" stop-color="#9E4234"/>
+            </linearGradient>
+          </defs>
+
+          <g class="orbit-ring-1">
+            <ellipse cx="50" cy="50" rx="41" ry="27" fill="none" stroke="#C89B54" stroke-width="1.3" stroke-opacity="0.75" transform="rotate(-28 50 50)"/>
+            <circle cx="86" cy="31" r="2.3" fill="#D97A64"/>
+          </g>
+          <g class="orbit-ring-2">
+            <ellipse cx="50" cy="50" rx="41" ry="27" fill="none" stroke="#D97A64" stroke-width="1.3" stroke-opacity="0.65" transform="rotate(32 50 50)"/>
+            <circle cx="15" cy="68" r="2.3" fill="#C89B54"/>
+          </g>
+          <circle cx="50" cy="50" r="36" fill="none" stroke="#DFC08E" stroke-width="1" stroke-dasharray="3 3"/>
+
+          <g class="rays-pulse" stroke="#C89B54" stroke-width="1.5" stroke-linecap="round">
+            <line x1="50" y1="22" x2="50" y2="27"/>
+            <line x1="50" y1="74" x2="50" y2="79"/>
+            <line x1="23" y1="50" x2="28" y2="50"/>
+            <line x1="72" y1="50" x2="77" y2="50"/>
+            <line x1="31" y1="31" x2="35" y2="35"/>
+            <line x1="65" y1="65" x2="69" y2="69"/>
+            <line x1="69" y1="31" x2="65" y2="35"/>
+            <line x1="35" y1="65" x2="31" y2="69"/>
+          </g>
+
+          <path class="heart-beat" fill="url(#heartTerracota)" d="M50 68 C50 68 32 56.5 32 43.5 C32 37.8 36.4 33.5 41.8 33.5 C45.2 33.5 48.2 35.3 50 38.1 C51.8 35.3 54.8 33.5 58.2 33.5 C63.6 33.5 68 37.8 68 43.5 C68 56.5 50 68 50 68 Z"/>
+          <path d="M38.5 41.5 C38.5 39.2 40.3 38 42.3 38" fill="none" stroke="#FFF8F0" stroke-width="1.8" stroke-linecap="round" opacity="0.75"/>
+        </svg>
+      </div>
+
+      <div class="title-area">
+        <h1 class="main-title">¿Cómo me defino?</h1>
+        <p class="subtitle">
+          Un ejercicio para reconocer mi propia esencia, la mirada de los demás y la identidad que Dios me regala.
+        </p>
+      </div>
+    </header>
+
+    <div class="progress-bar-box">
+      <span class="progress-label" id="progressText">Identidad explorada: 0 de 3</span>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <section class="questions-list">
+      <article class="question-card" id="card-1">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="step-number">1</span>
+            <div>
+              <h2 class="card-question">Cómo me defino</h2>
+              <p class="card-hint">Escribe en tres renglones cómo te ves hoy.</p>
+            </div>
+          </div>
+          <button type="button" class="btn-card-audio" title="Escuchar pregunta 1"
+            onclick="speakText('Uno. Cómo me defino. Escribe en tres renglones cómo te ves hoy.')">
+            🔊
+          </button>
+        </div>
+        <textarea id="input-1" rows="3" placeholder="Escribe aquí con calma cómo te ves y te sientes hoy..."></textarea>
+      </article>
+
+      <article class="question-card" id="card-2">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="step-number">2</span>
+            <div>
+              <h2 class="card-question">Cómo me definen los demás</h2>
+              <p class="card-hint">(lo que dicen que soy).</p>
+            </div>
+          </div>
+          <button type="button" class="btn-card-audio" title="Escuchar pregunta 2"
+            onclick="speakText('Dos. Cómo me definen los demás. Lo que dicen que soy.')">
+            🔊
+          </button>
+        </div>
+        <textarea id="input-2" rows="3" placeholder="Anota las palabras o etiquetas que otros suelen decir sobre ti..."></textarea>
+      </article>
+
+      <article class="question-card" id="card-3">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="step-number">3</span>
+            <div>
+              <h2 class="card-question">Lo que Dios dice que soy</h2>
+              <p class="card-hint">Reconoce tu valor y propósito desde el amor.</p>
+            </div>
+          </div>
+          <button type="button" class="btn-card-audio" title="Escuchar pregunta 3"
+            onclick="speakText('Tres. Lo que Dios dice que soy.')">
+            🔊
+          </button>
+        </div>
+        <textarea id="input-3" rows="3" placeholder="Escribe las verdades de amor, valor y propósito que Dios afirma sobre tu vida..."></textarea>
+      </article>
+    </section>
+
+    <footer class="workshop-footer">
+      <p class="closing-quote">
+        Reconocer mi identidad me fortalece, me da seguridad y me ayuda a vivir con propósito.
+      </p>
+      <p class="autosave-note">Tus respuestas se guardan automáticamente en este navegador.</p>
+    </footer>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'taller_6_6_como_me_defino_v1';
+    const inputs = [
+      document.getElementById('input-1'),
+      document.getElementById('input-2'),
+      document.getElementById('input-3')
+    ];
+
+    function loadSavedData() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        inputs.forEach((input, idx) => {
+          const val = saved['q' + (idx + 1)] || '';
+          input.value = val;
+          updateCardState(idx + 1, val);
+        });
+        updateProgress();
+      } catch (e) {
+        console.warn('No se pudo leer el almacenamiento local', e);
+      }
+    }
+
+    function updateCardState(num, value) {
+      const card = document.getElementById('card-' + num);
+      if (value.trim().length > 0) {
+        card.classList.add('lit');
+      } else {
+        card.classList.remove('lit');
+      }
+    }
+
+    function updateProgress() {
+      const completed = inputs.filter(inp => inp.value.trim().length > 0).length;
+      document.getElementById('progressText').textContent = 'Identidad explorada: ' + completed + ' de 3';
+      document.getElementById('progressFill').style.width = ((completed / 3) * 100) + '%';
+    }
+
+    inputs.forEach((input, idx) => {
+      const num = idx + 1;
+      let glowTimer;
+
+      input.addEventListener('input', () => {
+        const card = document.getElementById('card-' + num);
+        card.classList.add('typing-glow');
+        clearTimeout(glowTimer);
+        glowTimer = setTimeout(() => card.classList.remove('typing-glow'), 650);
+
+        updateCardState(num, input.value);
+        updateProgress();
+
+        const data = {
+          q1: inputs[0].value,
+          q2: inputs[1].value,
+          q3: inputs[2].value
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      });
+    });
+
+    function resetWorkshop() {
+      if (confirm('¿Deseas borrar tus respuestas y reiniciar el Taller 6.6?')) {
+        inputs.forEach((inp, idx) => {
+          inp.value = '';
+          updateCardState(idx + 1, '');
+        });
+        localStorage.removeItem(STORAGE_KEY);
+        updateProgress();
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+        }
+      }
+    }
+
+    let preferredVoice = null;
+
+    function selectLatinaVoice() {
+      if (!('speechSynthesis' in window)) return;
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices.length) return;
+
+      const priorities = [
+        v => /es-CO/i.test(v.lang) && /salome|female|mujer|natural|google|microsoft/i.test(v.name),
+        v => /es-CO/i.test(v.lang),
+        v => /es-(MX|AR|CL|PE|VE|419|US)/i.test(v.lang) && /paulina|dalia|sabina|elena|camila|valeria|female|mujer|natural|google/i.test(v.name),
+        v => /es-(MX|AR|CL|PE|VE|419|US)/i.test(v.lang),
+        v => /^es/i.test(v.lang) && !/male|hombre|jorge|pablo|diego|raul/i.test(v.name),
+        v => /^es/i.test(v.lang)
+      ];
+
+      for (const rule of priorities) {
+        const match = voices.find(rule);
+        if (match) {
+          preferredVoice = match;
+          break;
+        }
+      }
+    }
+
+    if ('speechSynthesis' in window) {
+      selectLatinaVoice();
+      window.speechSynthesis.onvoiceschanged = selectLatinaVoice;
+    }
+
+    function speakText(text, onEndCallback) {
+      if (!('speechSynthesis' in window)) {
+        alert('Tu navegador no admite lectura en voz alta.');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      selectLatinaVoice();
+
+      const utterance = new SpeechSynthesisUtterance(text);
+      if (preferredVoice) {
+        utterance.voice = preferredVoice;
+        utterance.lang = preferredVoice.lang;
+      } else {
+        utterance.lang = 'es-CO';
+      }
+      utterance.rate = 0.93;
+      utterance.pitch = 1.06;
+
+      if (onEndCallback) {
+        utterance.onend = onEndCallback;
+        utterance.onerror = onEndCallback;
+      }
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function toggleFullGuide() {
+      const btn = document.getElementById('btnGuideVoice');
+      if (window.speechSynthesis.speaking) {
+        window.speechSynthesis.cancel();
+        btn.classList.remove('speaking');
+        btn.innerHTML = '🔊 Escuchar guía';
+        return;
+      }
+
+      const fullText = [
+        'Taller seis punto seis. ¿Cómo me defino?',
+        'Un ejercicio para reconocer mi propia esencia, la mirada de los demás y la identidad que Dios me regala.',
+        'Primero: Cómo me defino. Escribe en tres renglones cómo te ves hoy.',
+        'Segundo: Cómo me definen los demás, lo que dicen que soy.',
+        'Tercero: Lo que Dios dice que soy.',
+        'Recuerda: Reconocer mi identidad me fortalece, me da seguridad y me ayuda a vivir con propósito.'
+      ].join(' ');
+
+      btn.classList.add('speaking');
+      btn.innerHTML = '⏹ Detener guía';
+
+      speakText(fullText, () => {
+        btn.classList.remove('speaking');
+        btn.innerHTML = '🔊 Escuchar guía';
+      });
+    }
+
+    loadSavedData();
+  </script>
+</body>
+</html>
